@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phiếu quan sát thử nghiệm · Bước 12</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f5f6fa;--card:#fff;--ink:#14295e;--mute:#5b6b82;--line:#c9d1e2;--acc:#1f3f8f;--hl:#fff2cc;--ok:#146c43;--warn:#8a5a00}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--card:#18203a;--ink:#e6ebf7;--mute:#9aa7c2;--line:#33405f;--acc:#8fb0ff;--hl:#3a330f;--ok:#7fd8a6;--warn:#f3c46a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1524;--card:#18203a;--ink:#e6ebf7;--mute:#9aa7c2;--line:#33405f;--acc:#8fb0ff;--hl:#3a330f;--ok:#7fd8a6;--warn:#f3c46a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:4px 0}
+h2{font-size:17px;margin:0 0 6px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.warn{background:var(--hl);border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:16px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.nav a{padding:6px 12px;border:1.5px solid var(--acc);border-radius:999px;color:var(--acc);text-decoration:none;font-size:14px;font-weight:600}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.card:target{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;margin:8px 0 0;font-size:15px}
+@media(max-width:520px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
+dt{color:var(--mute);font-size:13px}
+dd{margin:0}
+.res{font-weight:700}
+.tbl{overflow-x:auto;margin-bottom:18px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+th{background:var(--card)}
+.att{background:var(--hl);border-radius:6px;padding:6px 10px;margin-top:10px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Phiếu quan sát thử nghiệm với người dùng</h1>
+<p class="sub">Bước 12 · Phase 3 · Bot Zalo + Google Sheet · người tham gia được ẩn danh</p>
+<div class="warn">Dữ liệu trong phiếu là dữ liệu mô phỏng (giả định) để minh họa, giống ghi chú ở đầu sheet Phase 3. Ô nền vàng ở cuối mỗi phiếu là chỗ để nhóm gắn ảnh hoặc video thật nếu có.</div>
+<nav class="nav" aria-label="Chọn người thử" id="nav"></nav>
+<div class="tbl"><table>
+<caption style="text-align:left;font-weight:600;margin-bottom:4px">Tổng hợp theo tiêu chí (Phase 2, Bước 7)</caption>
+<thead><tr><th>Tiêu chí</th><th>Chỉ tiêu</th><th>Kết quả</th></tr></thead>
+<tbody>
+<tr><td>1 · Kiểm tra nhanh</td><td>TB dưới 2 phút; ≥80% dưới 2 phút</td><td>TB 93 giây; 5/6 người dưới 2 phút</td></tr>
+<tr><td>4 · Kết quả dễ hiểu</td><td>≥80% nói lại đúng</td><td>7/8</td></tr>
+<tr><td>5 · Giảm độ khó</td><td>TB sau khi dùng ≤3/5</td><td>2,5/5</td></tr>
+<tr><td>6 · Dùng được trên điện thoại</td><td>≥80% không cần hỗ trợ</td><td>7/8</td></tr>
+<tr><td>8 · Gửi báo cáo nhanh</td><td>Dưới 3 phút</td><td>TB 145 giây (2 người)</td></tr>
+</tbody></table></div>
+<div id="list"></div>
+</main>
+<script>
+(function(){
+var T=[
+['Tân sinh viên SGU, ở xa','KB1: kiểm tra tin đăng','Làm được, 1 phút 35 giây','Không','Sai ở lần đầu (chưa hiểu “điểm rủi ro”)','3/5','Không hiểu “điểm rủi ro”','Đổi sang Thấp / Trung bình / Cao'],
+['Tân sinh viên UTE, ở xa','KB1: kiểm tra tin đăng','Làm được, 1 phút 50 giây','Không','Đúng','2/5','Không rõ nên dán link hay nội dung','Thêm câu hướng dẫn ở đầu hội thoại'],
+['Tân sinh viên, lần đầu thuê trọ','KB1: kiểm tra tin đăng','Làm được, 2 phút 10 giây','Không','Đúng','3/5','Lúng túng ở bước nhập khu vực','Dùng nút chọn khu vực có sẵn'],
+['Phụ huynh tân sinh viên','KB2: đọc tóm tắt cho phụ huynh','Nói lại đúng khuyến nghị, 1 phút 20 giây','Không','Đúng','2/5','Chữ nhỏ','Tăng cỡ chữ, rút gọn còn 3 dòng'],
+['Sinh viên năm 3, từng mất cọc','KB3: gửi báo cáo lừa đảo','Làm được, 2 phút 40 giây','Không','Đúng','2/5','Nhiều trường bắt buộc','Chỉ bắt buộc SĐT và mô tả'],
+['Chủ trọ làm ăn đàng hoàng','KB4: khiếu nại khi bị gắn cờ','Làm được, 3 phút 50 giây, phải chỉ nút “Khiếu nại”','Có (chỉ nút)','Đúng','3/5','Không thấy nút khiếu nại','Đưa nút lên cùng màn hình kết quả'],
+['Quản trị viên nhóm tìm trọ','KB5: kiểm tra nhanh tin khi duyệt bài','Làm được, 40 giây/tin (5 tin liên tiếp)','Không','Đúng','3/5','Muốn xem lại tin đã kiểm tra','Ghi vào hạng mục cải tiến sau'],
+['Tân sinh viên, khoa khác','KB1: kiểm tra tin; KB3: gửi báo cáo','KB1 1 phút 45 giây; KB3 2 phút 10 giây','Không','Đúng','2/5','Thích có mã tiếp nhận sau khi gửi báo cáo','Đã có sẵn, giữ nguyên']];
+var L=['Vai trò','Kịch bản','Quan sát','Cần hỗ trợ','Nói lại khuyến nghị','Điểm “khó biết phòng đáng tin” sau khi dùng','Lỗi / phản hồi','Đã chỉnh'];
+var nav=document.getElementById('nav'),list=document.getElementById('list');
+T.forEach(function(t,i){
+ var n=i+1;
+ var a=document.createElement('a');a.href='#t'+n;a.textContent='Người thử '+n;nav.appendChild(a);
+ var s=document.createElement('section');s.className='card';s.id='t'+n;
+ var h='<h2>Người thử '+n+' · '+t[0]+'</h2><dl>';
+ for(var k=1;k<8;k++){h+='<dt>'+L[k]+'</dt><dd'+(k===2?' class="res"':'')+'>'+t[k]+'</dd>';}
+ h+='<dt>Điều kiện thử</dt><dd>Điện thoại riêng, 4G, qua Zalo; nhóm chỉ quan sát và bấm giờ, không hướng dẫn</dd></dl>';
+ h+='<div class="att">Ảnh / video minh chứng: [nhóm gắn thêm]</div>';
+ s.innerHTML=h;list.appendChild(s);
+});
+if(location.hash){var e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView();}
+})();
+</script>
+</body>
+</html>
